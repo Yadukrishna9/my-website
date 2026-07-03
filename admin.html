@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>അഡ്മിൻ പാനൽ — DYFI ബ്ലഡ് ഡയറക്ടറി</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+  <aside class="admin-side" id="adminSide">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">DY</div>
+      <div class="brand-text">
+        <div class="eyebrow" style="color:#D9A0A6">DYFI · South</div>
+        <div class="title">അഡ്മിൻ പാനൽ</div>
+      </div>
+    </a>
+    <nav class="admin-nav">
+      <a href="#pending" class="tab-link active" data-tab="pending">🕒 പെൻഡിംഗ് അപേക്ഷകൾ <span id="pendingBadgeNav"></span></a>
+      <a href="#donors" class="tab-link" data-tab="donors">🩸 എല്ലാ ഡോണർമാരും</a>
+      <a href="#units" class="tab-link" data-tab="units">🏘️ 11 യൂണിറ്റുകൾ</a>
+      <a href="#" id="logoutLink" style="margin-top:20px;color:#E0A0A6">⎋ ലോഗ് ഔട്ട്</a>
+      <a href="index.html" style="color:#8A8175">← പൊതു സൈറ്റ്</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topline">
+      <button class="admin-menu-btn btn btn-ghost btn-sm" id="menuBtn">☰ Menu</button>
+      <h1 id="pageTitle">പെൻഡിംഗ് അപേക്ഷകൾ</h1>
+      <span id="whoami" style="font-size:12.5px;color:#8A8175"></span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="pending">പെൻഡിംഗ്</button>
+      <button class="tab-btn" data-tab="donors">എല്ലാ ഡോണർമാരും</button>
+      <button class="tab-btn" data-tab="units">യൂണിറ്റുകൾ</button>
+    </div>
+
+    <!-- PENDING -->
+    <div class="tab-panel active" id="panel-pending">
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead><tr><th>പേര്</th><th>ഫോൺ</th><th>ബ്ലഡ് ഗ്രൂപ്പ്</th><th>യൂണിറ്റ്</th><th>തീയതി</th><th>നടപടി</th></tr></thead>
+          <tbody id="pendingBody"></tbody>
+        </table>
+      </div>
+      <p id="pendingEmpty" style="display:none;color:#8A8175;padding:20px 0">പുതിയ അപേക്ഷകൾ ഇല്ല. 🎉</p>
+    </div>
+
+    <!-- ALL DONORS -->
+    <div class="tab-panel" id="panel-donors">
+      <div class="search-panel" style="margin-bottom:16px">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="text" id="adminSearch" class="search-input" placeholder="പേര് / ഫോൺ കൊണ്ട് തിരയുക...">
+          </div>
+          <select id="adminUnitFilter" class="select-chip"><option value="">എല്ലാ യൂണിറ്റും</option></select>
+          <select id="adminStatusFilter" class="select-chip">
+            <option value="">എല്ലാ സ്റ്റാറ്റസും</option>
+            <option value="approved">Approved</option>
+            <option value="pending">Pending</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead><tr><th>പേര്</th><th>ഫോൺ</th><th>BG</th><th>യൂണിറ്റ്</th><th>സ്റ്റാറ്റസ്</th><th>സർട്ടിഫിക്കറ്റ്</th><th>നടപടി</th></tr></thead>
+          <tbody id="allDonorsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- UNITS -->
+    <div class="tab-panel" id="panel-units">
+      <p class="section-sub">11 യൂണിറ്റുകളുടെയും പേര് ഇവിടെ എഡിറ്റ് ചെയ്യാം. മാറ്റം വരുത്തിയ ശേഷം ഫീൽഡിന് പുറത്ത് ക്ലിക്ക് ചെയ്‌താൽ ഓട്ടോമാറ്റിക് ആയി സേവ് ആകും.</p>
+      <div class="unit-list" id="unitList"></div>
+    </div>
+  </main>
+</div>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

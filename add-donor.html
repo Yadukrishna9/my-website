@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ഡോണർ ചേർക്കുക — DYFI ബ്ലഡ് ഡയറക്ടറി</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">DY</div>
+      <div class="brand-text">
+        <div class="eyebrow">DYFI · Thiruvallur South</div>
+        <div class="title">ബ്ലഡ് ഡയറക്ടറി</div>
+      </div>
+    </a>
+    <a href="index.html" class="btn btn-ghost btn-sm">← തിരികെ</a>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container" style="max-width:640px">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> പുതിയ രജിസ്ട്രേഷൻ</div>
+    <h1 class="section-title">നിങ്ങളുടെ വിവരങ്ങൾ ചേർക്കുക</h1>
+    <p class="section-sub">ഫോം സമർപ്പിച്ചാൽ അഡ്മിൻ പരിശോധിച്ച ശേഷം മാത്രമേ നിങ്ങളുടെ പേര് പൊതു ഡയറക്ടറിയിൽ ദൃശ്യമാവുകയുള്ളൂ.</p>
+
+    <form id="donorForm" class="card">
+      <div class="form-grid cols-2">
+        <div class="field">
+          <label for="name">പൂർണ്ണമായ പേര് *</label>
+          <input type="text" id="name" required placeholder="ഉദാ: രാജേഷ് കുമാർ">
+        </div>
+        <div class="field">
+          <label for="phone">ഫോൺ നമ്പർ *</label>
+          <input type="tel" id="phone" required placeholder="9876543210" pattern="[0-9+ ]{10,15}">
+        </div>
+        <div class="field">
+          <label for="bloodGroup">ബ്ലഡ് ഗ്രൂപ്പ് *</label>
+          <select id="bloodGroup" required>
+            <option value="">തിരഞ്ഞെടുക്കുക</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="unitId">യൂണിറ്റ് *</label>
+          <select id="unitId" required>
+            <option value="">തിരഞ്ഞെടുക്കുക</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="locality">സ്ഥലം / ലൊക്കാലിറ്റി</label>
+          <input type="text" id="locality" placeholder="ഉദാ: പട്ടണം">
+        </div>
+        <div class="field">
+          <label for="age">പ്രായം</label>
+          <input type="number" id="age" min="18" max="65" placeholder="ഉദാ: 27">
+        </div>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <label for="notes">കൂടുതൽ വിവരങ്ങൾ (ഓപ്ഷണൽ)</label>
+        <textarea id="notes" placeholder="ലഭ്യമായ സമയം, മുൻപ് രക്തദാനം ചെയ്തിട്ടുണ്ടോ എന്നിവ..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="submitBtn">✓ സമർപ്പിക്കുക</button>
+        <a href="index.html" class="btn btn-ghost">റദ്ദാക്കുക</a>
+      </div>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+  </div>
+</section>
+
+<footer>DYFI Thiruvallur South Area Committee — Blood Donor Directory</footer>
+
+<script type="module" src="js/add-donor.js"></script>
+</body>
+</html>

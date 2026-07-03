@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>അഡ്മിൻ ലോഗിൻ — DYFI ബ്ലഡ് ഡയറക്ടറി</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-mark">DY</div>
+      <div class="brand-text">
+        <div class="eyebrow">DYFI · Thiruvallur South</div>
+        <div class="title">അഡ്മിൻ പാനൽ</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <form id="loginForm">
+        <div class="field" style="margin-bottom:14px">
+          <label for="email">ഇമെയിൽ</label>
+          <input type="email" id="email" required placeholder="admin@example.com" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="password">പാസ്‌വേഡ്</label>
+          <input type="password" id="password" required placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:20px" id="loginBtn">ലോഗിൻ ചെയ്യുക</button>
+        <div class="form-msg" id="loginMsg"></div>
+      </form>
+    </div>
+    <p style="text-align:center;font-size:12.5px;color:#8A8175;margin-top:16px">
+      <a href="index.html">← ഡയറക്ടറിയിലേക്ക് തിരികെ പോകുക</a>
+    </p>
+  </div>
+</div>
+
+<script type="module" src="js/admin-login.js"></script>
+</body>
+</html>

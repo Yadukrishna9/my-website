@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>DYFI തിരുവല്ലൂർ സൗത്ത് — ബ്ലഡ് ഡയറക്ടറി</title>
+<meta name="description" content="DYFI Thiruvallur South Area Committee Blood Donor Directory — 11 units, tap to call blood donors instantly.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2220%22>🩸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">DY</div>
+      <div class="brand-text">
+        <div class="eyebrow">DYFI · Thiruvallur South</div>
+        <div class="title">ബ്ലഡ് ഡയറക്ടറി</div>
+      </div>
+    </div>
+    <div class="topbar-links">
+      <a href="add-donor.html" class="btn btn-outline btn-sm">+ ഡോണർ ചേർക്കുക</a>
+      <a href="admin-login.html" class="btn btn-ghost btn-sm">അഡ്മിൻ</a>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> ജീവൻ രക്ഷിക്കാൻ ഒരു ടാപ്പ് അകലെ</div>
+    <h1>അടിയന്തരമായി രക്തം വേണോ?<br><span>സെക്കൻഡുകൾക്കുള്ളിൽ ഡോണറെ കണ്ടെത്തൂ.</span></h1>
+    <p class="lede">തിരുവല്ലൂർ സൗത്ത് ഏരിയാ കമ്മിറ്റിയുടെ കീഴിലുള്ള 11 യൂണിറ്റുകളിലെ രജിസ്റ്റർ ചെയ്ത രക്തദാതാക്കളുടെ ഡയറക്ടറി. യൂണിറ്റ്, ബ്ലഡ് ഗ്രൂപ്പ് അല്ലെങ്കിൽ പേര് നൽകി തിരയുക — നേരിട്ട് വിളിക്കുക.</p>
+    <div class="hero-ctas">
+      <a href="#search" class="btn btn-primary">🔍 ഡോണറെ തിരയുക</a>
+      <a href="add-donor.html" class="btn btn-ghost">ഞാൻ ഡോണർ ആകാം</a>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="num" id="statTotal">–</div><div class="lbl">Registered Donors</div></div>
+      <div class="stat"><div class="num">11</div><div class="lbl">Local Units</div></div>
+      <div class="stat"><div class="num" id="statGroups">8</div><div class="lbl">Blood Groups</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="container" id="search">
+  <div class="search-panel">
+    <div class="search-row">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="qName" class="search-input" placeholder="പേര് അല്ലെങ്കിൽ ഫോൺ നമ്പർ കൊണ്ട് തിരയുക...">
+      </div>
+      <select id="qUnit" class="select-chip">
+        <option value="">എല്ലാ യൂണിറ്റും</option>
+      </select>
+    </div>
+    <div class="bg-filters" id="bgFilters"></div>
+  </div>
+</div>
+
+<section class="results-section">
+  <div class="container">
+    <div class="results-head">
+      <h2>ഫലങ്ങൾ · <span class="count" id="resultCount">0</span> ഡോണർ കണ്ടെത്തി</h2>
+      <button class="btn btn-ghost btn-sm" id="clearBtn" style="display:none">ഫിൽട്ടർ ക്ലിയർ ചെയ്യുക</button>
+    </div>
+    <div id="donorGrid" class="donor-grid"></div>
+    <div id="emptyState" class="empty-state" style="display:none">
+      <div class="glyph">🩸</div>
+      <div>ഈ തിരച്ചിലിന് അനുയോജ്യമായ ഡോണർമാരെ കണ്ടെത്താനായില്ല.</div>
+    </div>
+    <div id="loadingState" class="empty-state">
+      <div class="glyph">⏳</div>
+      <div>ഡോണർ വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  DYFI Thiruvallur South Area Committee — Blood Donor Directory · Built with ❤ for the community ·
+  <a href="admin-login.html">Admin</a>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // UNITS — everyone can read (needed for the public search dropdown),
+    // only a signed-in admin can rename them.
+    match /units/{unitId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // DONORS
+    //  - Anyone can read only approved donors (public directory + own record lookup).
+    //  - Anyone can create a NEW donor doc, but it is forced to start as
+    //    status "pending" and certificateEnabled false — they cannot self-approve
+    //    or self-issue a certificate.
+    //  - Only a signed-in admin can update existing docs (approve/reject,
+    //    toggle certificate, edit details) or delete.
+    match /donors/{donorId} {
+      allow read: if resource.data.status == "approved" || request.auth != null;
+
+      allow create: if
+        request.resource.data.status == "pending" &&
+        request.resource.data.certificateEnabled == false &&
+        request.resource.data.name is string &&
+        request.resource.data.phone is string &&
+        request.resource.data.bloodGroup is string &&
+        request.resource.data.unitId is string;
+
+      allow update, delete: if request.auth != null;
+    }
+  }
+}
